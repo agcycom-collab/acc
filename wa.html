@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
   <title>WA DIRECT // 01</title>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --bg: #000000;
@@ -27,7 +26,7 @@
       background-image: radial-gradient(#1f1f1f 1.5px, transparent 1.5px);
       background-size: 20px 20px;
       color: var(--text);
-      font-family: 'Space Mono', monospace;
+      font-family: ui-monospace, 'Courier New', Courier, monospace;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -54,9 +53,9 @@
     }
 
     .title {
-      font-family: 'DotGothic16', monospace;
       font-size: 22px;
-      letter-spacing: 2px;
+      font-weight: 700;
+      letter-spacing: 3px;
       text-transform: uppercase;
     }
 
@@ -85,7 +84,7 @@
 
     .pill-btn {
       padding: 10px 8px;
-      font-family: 'DotGothic16', monospace;
+      font-family: inherit;
       font-size: 14px;
       letter-spacing: 1px;
       background-color: var(--bg);
@@ -130,9 +129,10 @@
       width: 100%;
       min-width: 0;
       padding: 10px 0;
-      font-family: 'DotGothic16', monospace;
+      font-family: inherit;
       font-size: 20px;
-      letter-spacing: 1.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
       background: transparent;
       border: none;
       color: var(--text);
@@ -142,6 +142,7 @@
     input::placeholder {
       color: #333333;
       font-size: 14px;
+      font-weight: 400;
       letter-spacing: 1px;
     }
 
@@ -149,7 +150,7 @@
       display: none;
       width: 28px;
       height: 28px;
-      font-family: 'DotGothic16', monospace;
+      font-family: inherit;
       font-size: 13px;
       background-color: #141414;
       color: var(--muted);
@@ -174,8 +175,9 @@
     .paste-btn {
       width: auto;
       padding: 10px 12px;
-      font-family: 'DotGothic16', monospace;
+      font-family: inherit;
       font-size: 13px;
+      font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       background-color: #1a1a1a;
@@ -194,8 +196,9 @@
     .send-btn {
       width: 100%;
       padding: 16px;
-      font-family: 'DotGothic16', monospace;
+      font-family: inherit;
       font-size: 18px;
+      font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
       background-color: var(--text);
@@ -250,20 +253,24 @@
   </div>
 
   <script>
-    let currentMessage = "/me";
-    const phoneInput = document.getElementById("phone");
-    const clearBtn = document.getElementById("clearBtn");
-    const statusText = document.getElementById("statusText");
-    const defaultPill = document.getElementById("defaultPill");
+    var currentMessage = "/me";
+    var phoneInput = document.getElementById("phone");
+    var clearBtn = document.getElementById("clearBtn");
+    var statusText = document.getElementById("statusText");
+    var defaultPill = document.getElementById("defaultPill");
 
     function updateClearBtn() {
-      clearBtn.classList.toggle("visible", phoneInput.value.length > 0);
+      if (phoneInput.value.length > 0) {
+        clearBtn.classList.add("visible");
+      } else {
+        clearBtn.classList.remove("visible");
+      }
     }
 
     function clearInputOnly() {
       phoneInput.value = "";
       updateClearBtn();
-      statusText.textContent = `SYS.READY // MSG: ${currentMessage}`;
+      statusText.textContent = "SYS.READY // MSG: " + currentMessage;
       phoneInput.focus();
     }
 
@@ -271,7 +278,10 @@
       phoneInput.value = "";
       updateClearBtn();
       currentMessage = "/me";
-      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      var pills = document.querySelectorAll(".pill-btn");
+      for (var i = 0; i < pills.length; i++) {
+        pills[i].classList.remove("active");
+      }
       defaultPill.classList.add("active");
       statusText.textContent = "SYS.READY // MSG: /me";
       phoneInput.focus();
@@ -279,19 +289,25 @@
 
     function selectMsg(btn, msg) {
       currentMessage = msg;
-      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      var pills = document.querySelectorAll(".pill-btn");
+      for (var i = 0; i < pills.length; i++) {
+        pills[i].classList.remove("active");
+      }
       btn.classList.add("active");
-      statusText.textContent = `SYS.READY // MSG: ${currentMessage}`;
+      statusText.textContent = "SYS.READY // MSG: " + currentMessage;
       phoneInput.focus();
     }
 
     function launchWhatsApp(rawValue) {
-      let num = rawValue.replace(/\D/g, '');
-      if (num.length === 10) num = "91" + num;
+      var num = rawValue.replace(/\D/g, "");
+      if (num.length === 10) {
+        num = "91" + num;
+      }
       if (num.length > 0) {
-        statusText.textContent = `TRANSMITTING ${currentMessage}...`;
-        window.location.href = "https://wa.me" + num + "?text=" + encodeURIComponent(currentMessage);
-        setTimeout(resetAll, 400);
+        statusText.textContent = "TRANSMITTING " + currentMessage + "...";
+        var targetUrl = "https://wa.me/" + num + "?text=" + encodeURIComponent(currentMessage);
+        window.location.href = targetUrl;
+        setTimeout(resetAll, 500);
         return true;
       }
       return false;
@@ -299,16 +315,16 @@
 
     phoneInput.addEventListener("input", function() {
       updateClearBtn();
-      const digits = this.value.replace(/\D/g, '');
-      if (digits.length === 10 || (digits.startsWith("91") && digits.length === 12)) {
+      var digits = this.value.replace(/\D/g, "");
+      if (digits.length === 10 || (digits.indexOf("91") === 0 && digits.length === 12)) {
         launchWhatsApp(digits);
       }
     });
 
     async function pasteAndSend() {
       try {
-        const text = await navigator.clipboard.readText();
-        const cleaned = text.replace(/\D/g, '');
+        var text = await navigator.clipboard.readText();
+        var cleaned = text.replace(/\D/g, "");
         if (cleaned) {
           phoneInput.value = cleaned;
           updateClearBtn();
