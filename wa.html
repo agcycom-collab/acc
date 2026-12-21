@@ -290,7 +290,7 @@
       if (num.length === 10) num = "91" + num;
       if (num.length > 0) {
         statusText.textContent = `TRANSMITTING ${currentMessage}...`;
-        window.location.href = `https://wa.me{num}?text=${encodeURIComponent(currentMessage)}`;
+        window.location.href = "https://wa.me" + num + "?text=" + encodeURIComponent(currentMessage);
         setTimeout(resetAll, 400);
         return true;
       }
