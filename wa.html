@@ -305,7 +305,8 @@
       }
       if (num.length > 0) {
         statusText.textContent = "TRANSMITTING " + currentMessage + "...";
-        var targetUrl = "https://wa.me/" + num + "?text=" + encodeURIComponent(currentMessage);
+        var encodedText = encodeURIComponent(currentMessage);
+        var targetUrl = "https://api.whatsapp.com/send?phone=" + num + "&text=" + encodedText;
         window.location.href = targetUrl;
         setTimeout(resetAll, 500);
         return true;
