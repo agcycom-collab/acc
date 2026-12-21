@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
   <title>WA DIRECT // 01</title>
+  <!-- Embedded SVG Nothing-style dot-matrix app icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23000000'/%3E%3Crect x='16' y='16' width='480' height='480' rx='96' fill='none' stroke='%23262626' stroke-width='8'/%3E%3Ccircle cx='396' cy='116' r='26' fill='%23d71921'/%3E%3Ccircle cx='144' cy='216' r='16' fill='%23ffffff'/%3E%3Ccircle cx='144' cy='256' r='16' fill='%23ffffff'/%3E%3Ccircle cx='144' cy='296' r='16' fill='%23ffffff'/%3E%3Ccircle cx='184' cy='336' r='16' fill='%23ffffff'/%3E%3Ccircle cx='216' cy='296' r='16' fill='%23ffffff'/%3E%3Ccircle cx='248' cy='336' r='16' fill='%23ffffff'/%3E%3Ccircle cx='280' cy='296' r='16' fill='%23ffffff'/%3E%3Ccircle cx='280' cy='256' r='16' fill='%23ffffff'/%3E%3Ccircle cx='280' cy='216' r='16' fill='%23ffffff'/%3E%3Ccircle cx='344' cy='216' r='16' fill='%23d71921'/%3E%3Ccircle cx='344' cy='256' r='16' fill='%23d71921'/%3E%3Ccircle cx='344' cy='296' r='16' fill='%23d71921'/%3E%3Ccircle cx='344' cy='336' r='16' fill='%23d71921'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23000000'/%3E%3Crect x='16' y='16' width='480' height='480' rx='96' fill='none' stroke='%23262626' stroke-width='8'/%3E%3Ccircle cx='396' cy='116' r='26' fill='%23d71921'/%3E%3Ccircle cx='144' cy='216' r='16' fill='%23ffffff'/%3E%3Ccircle cx='144' cy='256' r='16' fill='%23ffffff'/%3E%3Ccircle cx='144' cy='296' r='16' fill='%23ffffff'/%3E%3Ccircle cx='184' cy='336' r='16' fill='%23ffffff'/%3E%3Ccircle cx='216' cy='296' r='16' fill='%23ffffff'/%3E%3Ccircle cx='248' cy='336' r='16' fill='%23ffffff'/%3E%3Ccircle cx='280' cy='296' r='16' fill='%23ffffff'/%3E%3Ccircle cx='280' cy='256' r='16' fill='%23ffffff'/%3E%3Ccircle cx='280' cy='216' r='16' fill='%23ffffff'/%3E%3Ccircle cx='344' cy='216' r='16' fill='%23d71921'/%3E%3Ccircle cx='344' cy='256' r='16' fill='%23d71921'/%3E%3Ccircle cx='344' cy='296' r='16' fill='%23d71921'/%3E%3Ccircle cx='344' cy='336' r='16' fill='%23d71921'/%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #000000;
@@ -59,6 +62,30 @@
       text-transform: uppercase;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .edit-btn {
+      background: #141414;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 10px;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .edit-btn.active {
+      background: var(--accent);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
     .status-dot {
       width: 10px;
       height: 10px;
@@ -94,6 +121,9 @@
       cursor: pointer;
       transition: all 0.15s;
       text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .pill-btn.active {
@@ -105,6 +135,60 @@
 
     .pill-btn:active {
       transform: scale(0.96);
+    }
+
+    .edit-panel {
+      display: none;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+
+    .edit-panel.open {
+      display: block;
+    }
+
+    .edit-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .edit-row input {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .edit-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      flex: 1;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1a1a1a;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .mini-btn.save {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
     }
 
     .input-group {
@@ -228,16 +312,23 @@
   <div class="card">
     <div class="header">
       <span class="title">WA DIRECT</span>
-      <span class="status-dot"></span>
+      <div class="header-actions">
+        <button type="button" class="edit-btn" id="editToggleBtn" onclick="toggleEditPanel()">EDIT</button>
+        <span class="status-dot" id="statusDot"></span>
+      </div>
+    </div>
+
+    <div class="edit-panel" id="editPanel">
+      <span class="label">CUSTOMIZE QUICK REPLIES</span>
+      <div id="editInputs"></div>
+      <div class="edit-actions">
+        <button type="button" class="mini-btn" onclick="resetDefaultPills()">DEFAULT</button>
+        <button type="button" class="mini-btn save" onclick="saveCustomPills()">SAVE</button>
+      </div>
     </div>
 
     <span class="label">QUICK REPLY PAYLOAD</span>
-    <div class="pills-grid" id="pillGroup">
-      <button type="button" id="defaultPill" class="pill-btn active" onclick="selectMsg(this, '/me')">/me</button>
-      <button type="button" class="pill-btn" onclick="selectMsg(this, '/pnb')">/pnb</button>
-      <button type="button" class="pill-btn" onclick="selectMsg(this, '/location')">/location</button>
-      <button type="button" class="pill-btn" onclick="selectMsg(this, '/Thanks')">/Thanks</button>
-    </div>
+    <div class="pills-grid" id="pillGroup"></div>
 
     <label class="label" for="phone">TARGET NUMBER (+91)</label>
     
@@ -253,18 +344,93 @@
   </div>
 
   <script>
-    var currentMessage = "/me";
+    var DEFAULT_PILLS = ["/me", "/pnb", "/location", "/Thanks"];
+    var savedPills = JSON.parse(localStorage.getItem("wa_direct_pills") || "null") || DEFAULT_PILLS.slice();
+    var currentMessage = savedPills[0] || "/me";
+
     var phoneInput = document.getElementById("phone");
     var clearBtn = document.getElementById("clearBtn");
     var statusText = document.getElementById("statusText");
-    var defaultPill = document.getElementById("defaultPill");
+    var pillGroup = document.getElementById("pillGroup");
+    var editPanel = document.getElementById("editPanel");
+    var editToggleBtn = document.getElementById("editToggleBtn");
+    var editInputs = document.getElementById("editInputs");
+
+    function renderPills() {
+      pillGroup.innerHTML = "";
+      for (var i = 0; i < savedPills.length; i++) {
+        (function(idx) {
+          var msg = savedPills[idx];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill-btn" + (msg === currentMessage ? " active" : "");
+          btn.textContent = msg;
+          btn.onclick = function() {
+            selectMsg(msg);
+          };
+          pillGroup.appendChild(btn);
+        })(i);
+      }
+    }
+
+    function selectMsg(msg) {
+      currentMessage = msg;
+      renderPills();
+      statusText.textContent = "SYS.READY // MSG: " + currentMessage;
+      phoneInput.focus();
+    }
+
+    function toggleEditPanel() {
+      var isOpen = editPanel.classList.toggle("open");
+      editToggleBtn.classList.toggle("active", isOpen);
+      if (isOpen) {
+        editInputs.innerHTML = "";
+        for (var i = 0; i < savedPills.length; i++) {
+          var row = document.createElement("div");
+          row.className = "edit-row";
+          var inp = document.createElement("input");
+          inp.type = "text";
+          inp.value = savedPills[i];
+          inp.placeholder = "Quick reply " + (i + 1);
+          inp.dataset.index = i;
+          row.appendChild(inp);
+          editInputs.appendChild(row);
+        }
+      }
+    }
+
+    function saveCustomPills() {
+      var inputs = editInputs.querySelectorAll("input");
+      var updated = [];
+      for (var i = 0; i < inputs.length; i++) {
+        var val = inputs[i].value.trim();
+        if (val) updated.push(val);
+      }
+      if (updated.length > 0) {
+        savedPills = updated;
+        localStorage.setItem("wa_direct_pills", JSON.stringify(savedPills));
+        currentMessage = savedPills[0];
+        renderPills();
+        statusText.textContent = "SAVED // MSG: " + currentMessage;
+      }
+      editPanel.classList.remove("open");
+      editToggleBtn.classList.remove("active");
+      phoneInput.focus();
+    }
+
+    function resetDefaultPills() {
+      savedPills = DEFAULT_PILLS.slice();
+      localStorage.removeItem("wa_direct_pills");
+      currentMessage = savedPills[0];
+      renderPills();
+      editPanel.classList.remove("open");
+      editToggleBtn.classList.remove("active");
+      statusText.textContent = "RESET // MSG: " + currentMessage;
+      phoneInput.focus();
+    }
 
     function updateClearBtn() {
-      if (phoneInput.value.length > 0) {
-        clearBtn.classList.add("visible");
-      } else {
-        clearBtn.classList.remove("visible");
-      }
+      clearBtn.classList.toggle("visible", phoneInput.value.length > 0);
     }
 
     function clearInputOnly() {
@@ -277,23 +443,8 @@
     function resetAll() {
       phoneInput.value = "";
       updateClearBtn();
-      currentMessage = "/me";
-      var pills = document.querySelectorAll(".pill-btn");
-      for (var i = 0; i < pills.length; i++) {
-        pills[i].classList.remove("active");
-      }
-      defaultPill.classList.add("active");
-      statusText.textContent = "SYS.READY // MSG: /me";
-      phoneInput.focus();
-    }
-
-    function selectMsg(btn, msg) {
-      currentMessage = msg;
-      var pills = document.querySelectorAll(".pill-btn");
-      for (var i = 0; i < pills.length; i++) {
-        pills[i].classList.remove("active");
-      }
-      btn.classList.add("active");
+      currentMessage = savedPills[0] || "/me";
+      renderPills();
       statusText.textContent = "SYS.READY // MSG: " + currentMessage;
       phoneInput.focus();
     }
@@ -356,6 +507,13 @@
         resetAll();
       }
     });
+
+    // Register offline Service Worker
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./wa-sw.js").catch(function() {});
+    }
+
+    renderPills();
   </script>
 
 </body>
